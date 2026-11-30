@@ -1,0 +1,94 @@
+{
+ "sites": {
+  "https://bilanhealth.com": {
+   "url": "https://bilanhealth.com",
+   "score": 100,
+   "grade": "A",
+   "checks": [
+    {
+     "name": "Site loads",
+     "ok": true,
+     "fix": "Homepage did not return 200.",
+     "weight": 2
+    },
+    {
+     "name": "HTTPS",
+     "ok": true,
+     "fix": "Serve the site over HTTPS and redirect http to https.",
+     "weight": 2
+    },
+    {
+     "name": "Title tag",
+     "ok": true,
+     "fix": "Add a descriptive <title>.",
+     "weight": 1
+    },
+    {
+     "name": "Meta description",
+     "ok": true,
+     "fix": "Add a meta description (150 chars).",
+     "weight": 1
+    },
+    {
+     "name": "Mobile viewport",
+     "ok": true,
+     "fix": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
+     "weight": 1
+    },
+    {
+     "name": "Open Graph tags",
+     "ok": true,
+     "fix": "Add og:title, og:description and og:image so links preview on X.",
+     "weight": 1
+    },
+    {
+     "name": "Structured data (JSON-LD)",
+     "ok": true,
+     "fix": "Add JSON-LD schema (Organization / SoftwareApplication).",
+     "weight": 1
+    },
+    {
+     "name": "Canonical URL",
+     "ok": true,
+     "fix": "Add <link rel=\"canonical\">.",
+     "weight": 1
+    },
+    {
+     "name": "robots.txt",
+     "ok": true,
+     "fix": "Add /robots.txt with a Sitemap line.",
+     "weight": 1
+    },
+    {
+     "name": "sitemap.xml",
+     "ok": true,
+     "fix": "Publish /sitemap.xml.",
+     "weight": 1
+    },
+    {
+     "name": "llms.txt (AI search)",
+     "ok": true,
+     "fix": "Add /llms.txt so ChatGPT, Perplexity and Claude can read you.",
+     "weight": 1
+    },
+    {
+     "name": "No secret keys in public code",
+     "ok": true,
+     "fix": "Secret-looking key shipped to the browser (-). Rotate it now and move it server-side.",
+     "weight": 3
+    }
+   ],
+   "scanned_at": "2026-11-30 03:02 UTC"
+  }
+ },
+ "runs": [
+  {
+   "at": "2026-11-30 03:02 UTC",
+   "scanned": 1
+  },
+  {
+   "at": "2026-11-30 03:02 UTC",
+   "scanned": 1
+  }
+ ]
+}

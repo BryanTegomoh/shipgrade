@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShipGrade: grade your vibe-coded app in 60 seconds</title>
+<meta name="description" content="An autonomous agent grades AI-built apps every 6 hours for leaked keys, SEO and AI-search readiness. Get your grade free.">
+<meta property="og:title" content="ShipGrade: is your vibe-coded app ready to ship?">
+<meta property="og:description" content="Leaked keys, SEO, AI-search. Graded by an agent every 6 hours.">
+<meta property="og:image" content="og.png">
+<style>
+:root{--bg:#0d0d0b;--ink:#f3efe4;--mute:#9a9586;--lime:#d4ff3a;--red:#ff5a3c;--card:#191915}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:960px;margin:auto;padding:48px 20px}
+h1{font-size:clamp(40px,7vw,76px);line-height:.95;letter-spacing:-.03em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--lime)}
+.sub{color:var(--mute);font-size:19px;max-width:620px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 40px}
+.btn{background:var(--lime);color:#111;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #3a3a33}
+.log{font:13px ui-monospace,Menlo,monospace;color:var(--mute);border-left:3px solid var(--lime);padding:6px 12px;margin-bottom:28px}
+.log b{color:var(--lime)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding:10px 8px;border-bottom:1px solid #2a2a24}
+td{padding:14px 8px;border-bottom:1px solid #22221d;vertical-align:top}
+.g{font-weight:800;font-size:28px;width:56px}.gA{color:var(--lime)}.gB{color:#a8e05f}.gC{color:#f5c542}.gD{color:#ff9a3c}.gF{color:var(--red)}
+.fails{color:var(--mute);font-size:14px}.fails span{display:inline-block;background:var(--card);padding:2px 8px;border-radius:6px;margin:2px 4px 2px 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:48px 0}
+.how div{background:var(--card);padding:18px;border-radius:12px}.how b{color:var(--lime)}
+footer{color:var(--mute);font-size:13px;margin-top:40px}
+</style></head><body><div class="wrap">
+<h1>Is your vibe-coded app <em>actually</em> ready to ship?</h1>
+<p class="sub">An agent grades AI-built apps every 6 hours: leaked API keys, SEO, and whether ChatGPT and Perplexity can even find you. Free grade. $19 gets the one-paste fix prompt for Claude Code.</p>
+<div class="cta">
+ <a class="btn" id="grade" href="#">Grade my app free</a>
+ <a class="btn ghost" id="buy" href="#">Get my fix prompt, $19</a>
+</div>
+<div class="log" id="log">Agent log loading…</div>
+<table><thead><tr><th>Grade</th><th>App</th><th>What's broken</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="how">
+ <div><b>1. Opt in.</b> Drop your URL. Only sites whose owners ask get graded.</div>
+ <div><b>2. Agent scans.</b> Public pages only, 12 checks, re-run every 6 hours on its own.</div>
+ <div><b>3. Fix in one paste.</b> FIX_MY_APP.md drops into Claude Code or Cursor and fixes every fail.</div>
+</div>
+<footer>Passive checks only: what any browser already loads. No probing, no logins. Built for the VCA autonomous business hackathon.</footer>
+</div>
+<script>
+const REPO="BryanTegomoh/shipgrade", STRIPE="STRIPE_PAYMENT_LINK";
+document.getElementById('grade').href=`https://github.com/${REPO}/issues/new?template=grade-my-app.yml`;
+document.getElementById('buy').href=STRIPE.startsWith('http')?STRIPE:'#';
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+ const runs=d.runs||[];const n=Object.keys(d.sites).length;
+ document.getElementById('log').innerHTML=`<b>● agent online</b> · last run ${runs[0]?.at||'-'} · ${runs.length} autonomous runs · ${n} apps graded`;
+ const rows=Object.values(d.sites).sort((a,b)=>b.score-a.score).map(s=>{
+  const f=s.checks.filter(c=>!c.ok);
+  const fails=f.length?f.slice(0,2).map(c=>`<span>${c.name}</span>`).join('')+(f.length>2?` <span>+${f.length-2} more</span>`:''):'<span>Clean ship</span>';
+  return `<tr><td class="g g${s.grade}">${s.grade}</td><td><a style="color:inherit" href="${s.url}">${new URL(s.url).host}</a><br><small style="color:#77736a">${s.score}/100 · ${s.scanned_at}</small></td><td class="fails">${fails}</td></tr>`}).join('');
+ document.getElementById('rows').innerHTML=rows;});
+</script></body></html>

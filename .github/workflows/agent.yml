@@ -1,0 +1,37 @@
+name: ShipGrade agent
+on:
+  schedule: [{cron: "0 */6 * * *"}]
+  workflow_dispatch:
+  issues: {types: [opened]}
+permissions: {contents: write, issues: write}
+concurrency: {group: shipgrade, cancel-in-progress: false}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Add opted-in site from issue
+        if: github.event_name == 'issues' && contains(github.event.issue.title, 'Grade my app')
+        env: {BODY: "${{ github.event.issue.body }}"}
+        run: |
+          URL=$(echo "$BODY" | grep -oE 'https?://[A-Za-z0-9.-]+\.[A-Za-z]{2,}' | head -1)
+          [ -n "$URL" ] && echo "$URL" >> sites.txt && echo "NEWURL=$URL" >> $GITHUB_ENV
+      - run: python scanner/scan.py
+      - name: Commit results
+        run: |
+          git config user.name "shipgrade-agent"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -m "agent run $(date -u +%FT%RZ)" || exit 0; git push
+      - name: Reply with grade
+        if: env.NEWURL != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const d = JSON.parse(require('fs').readFileSync('docs/data.json'));
+            const host = new URL(process.env.NEWURL).host;
+            const s = Object.values(d.sites).find(x => new URL(x.url).host === host);
+            if (!s) return;
+            const fails = s.checks.filter(c => !c.ok).map(c => `- ${c.name}: ${c.fix}`).join('\n') || '- Nothing. Clean ship.';
+            await github.rest.issues.createComment({...context.repo, issue_number: context.issue.number,
+              body: `**${s.grade}** (${s.score}/100) for ${s.url}\n\nTop fixes:\n${fails}\n\nScoreboard: https://${context.repo.owner.toLowerCase()}.github.io/${context.repo.repo}/`});

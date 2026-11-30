@@ -1,0 +1,15 @@
+name: Grade my app
+description: Opt in. The agent grades your public site within minutes and re-checks it every 6 hours.
+title: "Grade my app"
+body:
+  - type: input
+    id: url
+    attributes: {label: Your app's URL, placeholder: "https://yourapp.com"}
+    validations: {required: true}
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I own this site and agree to a public grade (public pages only, no probing).
+          required: true
