@@ -78,10 +78,14 @@
      "weight": 3
     }
    ],
-   "scanned_at": "2026-12-10 18:12 UTC"
+   "scanned_at": "2026-12-11 00:25 UTC"
   }
  },
  "runs": [
+  {
+   "at": "2026-12-11 00:25 UTC",
+   "scanned": 1
+  },
   {
    "at": "2026-12-10 18:12 UTC",
    "scanned": 1
