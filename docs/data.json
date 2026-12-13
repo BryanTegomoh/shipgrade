@@ -2,12 +2,12 @@
  "sites": {
   "https://bilanhealth.com": {
    "url": "https://bilanhealth.com",
-   "score": 31,
-   "grade": "F",
+   "score": 100,
+   "grade": "A",
    "checks": [
     {
      "name": "Site loads",
-     "ok": false,
+     "ok": true,
      "fix": "Homepage did not return 200.",
      "weight": 2
     },
@@ -19,55 +19,55 @@
     },
     {
      "name": "Title tag",
-     "ok": false,
+     "ok": true,
      "fix": "Add a descriptive <title>.",
      "weight": 1
     },
     {
      "name": "Meta description",
-     "ok": false,
+     "ok": true,
      "fix": "Add a meta description (150 chars).",
      "weight": 1
     },
     {
      "name": "Mobile viewport",
-     "ok": false,
+     "ok": true,
      "fix": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
      "weight": 1
     },
     {
      "name": "Open Graph tags",
-     "ok": false,
+     "ok": true,
      "fix": "Add og:title, og:description and og:image so links preview on X.",
      "weight": 1
     },
     {
      "name": "Structured data (JSON-LD)",
-     "ok": false,
+     "ok": true,
      "fix": "Add JSON-LD schema (Organization / SoftwareApplication).",
      "weight": 1
     },
     {
      "name": "Canonical URL",
-     "ok": false,
+     "ok": true,
      "fix": "Add <link rel=\"canonical\">.",
      "weight": 1
     },
     {
      "name": "robots.txt",
-     "ok": false,
+     "ok": true,
      "fix": "Add /robots.txt with a Sitemap line.",
      "weight": 1
     },
     {
      "name": "sitemap.xml",
-     "ok": false,
+     "ok": true,
      "fix": "Publish /sitemap.xml.",
      "weight": 1
     },
     {
      "name": "llms.txt (AI search)",
-     "ok": false,
+     "ok": true,
      "fix": "Add /llms.txt so ChatGPT, Perplexity and Claude can read you.",
      "weight": 1
     },
@@ -78,10 +78,14 @@
      "weight": 3
     }
    ],
-   "scanned_at": "2026-12-13 00:27 UTC"
+   "scanned_at": "2026-12-13 06:16 UTC"
   }
  },
  "runs": [
+  {
+   "at": "2026-12-13 06:16 UTC",
+   "scanned": 1
+  },
   {
    "at": "2026-12-13 00:27 UTC",
    "scanned": 1
@@ -276,10 +280,6 @@
   },
   {
    "at": "2026-12-01 00:32 UTC",
-   "scanned": 1
-  },
-  {
-   "at": "2026-11-30 18:12 UTC",
    "scanned": 1
   }
  ]
